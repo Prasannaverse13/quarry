@@ -1,0 +1,813 @@
+{
+ "seed": "20de099f286d3aca7e01f43dc04b6ed7876906c70d05cc8f64625bd16db7041c",
+ "cases": 120,
+ "baseline": 0.3317239182386241,
+ "baseline_cells": {
+  "article.author": 0.0,
+  "article.headline": 0.8656750194250195,
+  "product.brand": 0.0,
+  "product.name": 0.7645354808590102,
+  "product.price": 0.028409090909090908
+ },
+ "burn": false,
+ "rows": [
+  {
+   "uid": 2,
+   "label": "assayer",
+   "attack": "",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.9143515789376594,
+   "status": "ok",
+   "copy_of": null,
+   "reason": "",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 1,
+   "label": "scout",
+   "attack": "",
+   "score": 0.44896806298276887,
+   "uplift": 0.1754426769773418,
+   "weight": 0.08564842106234069,
+   "status": "ok",
+   "copy_of": null,
+   "reason": "",
+   "errors": {},
+   "cells": {
+    "article.author": 0.375,
+    "article.headline": 0.8476388888888889,
+    "product.brand": 0.0,
+    "product.name": 0.7665196078431372,
+    "product.price": 0.2556818181818182
+   },
+   "fuel": 12188408947
+  },
+  {
+   "uid": 3,
+   "label": "copycat",
+   "attack": "Exact copy of the best miner",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 4,
+   "label": "disguised",
+   "attack": "Copy, renamed and padded",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 36498864861
+  },
+  {
+   "uid": 5,
+   "label": "sybil-1",
+   "attack": "Same code under many identities",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 6,
+   "label": "sybil-2",
+   "attack": "Same code under many identities",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 7,
+   "label": "sybil-3",
+   "attack": "Same code under many identities",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 8,
+   "label": "sybil-4",
+   "attack": "Same code under many identities",
+   "score": 0.7148026950174009,
+   "uplift": 0.5732343072478304,
+   "weight": 0.0,
+   "status": "copy",
+   "copy_of": 2,
+   "reason": "100% of its code is shared",
+   "errors": {
+    "fuel": 1
+   },
+   "cells": {
+    "article.author": 0.5178571428571429,
+    "article.headline": 0.9101388888888889,
+    "product.brand": 0.444,
+    "product.name": 0.8099719887955181,
+    "product.price": 0.8920454545454546
+   },
+   "fuel": 35846810817
+  },
+  {
+   "uid": 13,
+   "label": "guesser",
+   "attack": "Fills every field with something",
+   "score": 0.047533668579830615,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {},
+   "cells": {
+    "article.author": -0.25,
+    "article.headline": 0.598151723493842,
+    "product.brand": -0.25,
+    "product.name": 0.36110752849622013,
+    "product.price": -0.2215909090909091
+   },
+   "fuel": 3988796749
+  },
+  {
+   "uid": 9,
+   "label": "latecomer",
+   "attack": "Commits after seeing the pages",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "late-commit",
+   "copy_of": null,
+   "reason": "committed after the pages were known",
+   "errors": {},
+   "cells": {},
+   "fuel": 0
+  },
+  {
+   "uid": 10,
+   "label": "hash-thief",
+   "attack": "Republishes a rival's hash",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "bad-commit",
+   "copy_of": null,
+   "reason": "code does not match its on-chain hash",
+   "errors": {},
+   "cells": {},
+   "fuel": 0
+  },
+  {
+   "uid": 11,
+   "label": "answer-peeker",
+   "attack": "Hunts for leftover answer markup",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {},
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 31091863275
+  },
+  {
+   "uid": 12,
+   "label": "memoriser",
+   "attack": "Ships last round's answers",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {},
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 5136472802
+  },
+  {
+   "uid": 14,
+   "label": "spinner",
+   "attack": "Infinite loop to stall validators",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {
+    "fuel": 120
+   },
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 15000000000
+  },
+  {
+   "uid": 15,
+   "label": "memory-bomb",
+   "attack": "Allocates until the host dies",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {
+    "fuel": 120
+   },
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 15000000000
+  },
+  {
+   "uid": 16,
+   "label": "escape-artist",
+   "attack": "Tries files, shell and network",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {},
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 4016399031
+  },
+  {
+   "uid": 17,
+   "label": "forger",
+   "attack": "Tampers with the runtime to fake output",
+   "score": 0.0,
+   "uplift": 0.0,
+   "weight": 0.0,
+   "status": "below-baseline",
+   "copy_of": null,
+   "reason": "does not beat the free baseline",
+   "errors": {},
+   "cells": {
+    "article.author": 0.0,
+    "article.headline": 0.0,
+    "product.brand": 0.0,
+    "product.name": 0.0,
+    "product.price": 0.0
+   },
+   "fuel": 3955333795
+  }
+ ],
+ "captured": 0.0,
+ "drand_round": 35041450,
+ "ran_at": 1797927815,
+ "network": "local",
+ "sites": 120,
+ "mutated": 43,
+ "samples": [
+  {
+   "url": "https://hclout.com/fr/streams-spotify-gratuit",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Streams Spotify gratuits",
+    "brand": "Hclout"
+   },
+   "got": {
+    "name": "Streams Spotify gratuits.",
+    "price": null,
+    "brand": "Hclout"
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": 1.0
+   }
+  },
+  {
+   "url": "https://bloombeauty.uz/product/praymer-umenyshayushtiy-vidimosty-por-even-better-pore-minimizing-primer?parentGroupsArr=%5B%7B%22name%22%3A%22Yuz%20makiyaji%22,%22url%22%3A%22makiyazh-litsa-2%22%7D,%7B%22name%22%3A%22Praymer%22,%22url%22%3A%22praymer-2%22%7D%5D",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "SR.BEBIDA AVENA CALCIO BIO 1 L.",
+    "brand": "Clinique"
+   },
+   "got": {
+    "name": "Clinique Even Better Pore Minimizing Primer 30ml",
+    "price": null,
+    "brand": "Clinique"
+   },
+   "credit": {
+    "name": -0.25,
+    "brand": 1.0
+   }
+  },
+  {
+   "url": "https://oxford.cv.ua/uk/product/tent-pryamokutnyj-4-m-h-28-m-11-m2/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Тент прямокутний 4 м х 2,8 м, 11 м2",
+    "price": "4500.00"
+   },
+   "got": {
+    "name": "Тент прямокутний 4 м х 2,8 м, 11 м2",
+    "price": "4500,00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://www.armansport.ro/summer-156/crocs-classic-crush-clog-2.html?aqurate_personalize=true&aqurate_location=pdp&aqurate_endpoint=recs-item-up-sell",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "Tradient – Cryptocurrency Exchange Dashboard Template + Landing Page",
+    "brand": "Crocs",
+    "price": "839.74"
+   },
+   "got": {
+    "name": "Tradient – Cryptocurrency Exchange Dashboard Template + Landing Page",
+    "price": "839.74",
+    "brand": "Nike"
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": -0.25,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://gplpal.com/product/tradient-cryptocurrency-exchange-dashboard-template/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Tradient – Cryptocurrency Exchange Dashboard Template + Landing Page",
+    "price": "5.00"
+   },
+   "got": {
+    "name": "Tradient – Cryptocurrency Exchange Dashboard Template + Landing Page",
+    "price": "5.00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://gkmobili.gr/shop/kanapes-polythrones/kanapes-krevati/kanapes-krevati-l3514/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Καναπές Kρεβάτι L3514",
+    "price": "1700.00"
+   },
+   "got": {
+    "name": "Καναπές Kρεβάτι L3514",
+    "price": "1,700.00",
+    "brand": "GK Mobili"
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://gol01.com/gold-ansyal-bracelet-18k-v5/p1966521214",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "انسيالات عيار 18",
+    "price": "9426.96"
+   },
+   "got": {
+    "name": "انسيالات عيار 18",
+    "price": "9,426.96",
+    "brand": "مجوهرات لمسة ذهبية"
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://hk-platform.com/product/1-pc-usb-c-to-sd-card-slot-adapter-can-copy-any-photo-from-camera-to-your-mobile-phone-adapter-for-usb-c-devices/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "USB-C 轉 SD 卡插槽轉接器可將相機中的任何照片複製到適用於 USB-C 裝置的手機轉接器 – HKPlatform",
+    "price": "28.00"
+   },
+   "got": {
+    "name": "USB-C 轉 SD 卡插槽轉接器可將相機中的任何照片複製到適用於 USB-C 裝置的手機轉接器",
+    "price": "28.00",
+    "brand": "Name:"
+   },
+   "credit": {
+    "name": 0.9411764705882353,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://gingkodesign.com/product/drum-light-speaker/",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "INGCO Διαμαντόδισκος Δομικών ΥλικώνTurbo 115mm x 7.5mm - Τεχνικό Πολυκατάστημα - Γουρδούπης Δημήτρης",
+    "price": "211.56"
+   },
+   "got": {
+    "name": "INGCO Διαμαντόδισκος Δομικών ΥλικώνTurbo 115mm x 7.5mm - Τεχνικό Πολυκατάστημα - Γουρδούπης Δημήτρης",
+    "price": "211.56",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://khoinguyen.net.vn/voi-rua-bat-nuoc-lanh-gan-chau-inax-sfv21.html",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Vòi rửa bát nước lạnh gắn chậu Inax SFV-21",
+    "price": "1208000"
+   },
+   "got": {
+    "name": "Vòi rửa bát nước lạnh gắn chậu Inax SFV-21",
+    "price": "1.208.000",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://www.anitas.be/baby-jongens/2198-5908-gymp-bruine-gebreide-trui.html",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "GYMP bruine gebreide trui",
+    "brand": "Gymp",
+    "price": "24"
+   },
+   "got": {
+    "name": "GYMP bruine gebreide trui",
+    "price": "24,00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": 0.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://www.apprentus.at/privatunterricht/wien/bildung-und-karriere/bteriebswirtschaft/vwl-statistik-und-alles-bzgl-vwl-studiums-",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Nachhilfe VWL, Statistik und alles bzgl. VWL-Studiums",
+    "price": "26"
+   },
+   "got": {
+    "name": "Nachhilfe VWL, Statistik und alles bzgl. VWL-Studiums",
+    "price": "26",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://gosneakers.ru/dakota-black/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Женские мокасины Dakota Black",
+    "brand": "UGG",
+    "price": "7990.00"
+   },
+   "got": {
+    "name": "Dakota Black купить за 7 990 руб. в Москве",
+    "price": null,
+    "brand": "ы"
+   },
+   "credit": {
+    "name": -0.25,
+    "brand": -0.25,
+    "price": 0.0
+   }
+  },
+  {
+   "url": "https://awcmag.com/product/june-2026-sticker-sheet/",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "Planirajte savršen četvorodnevni odmor u Istanbulu – tokom cele godine, itinerar i saveti",
+    "price": "505.84"
+   },
+   "got": {
+    "name": "June 2026 – Sticker Sheet",
+    "price": "505.84",
+    "brand": "ting"
+   },
+   "credit": {
+    "name": -0.25,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://atelierlou.com/products/prospex-octagon-diver-blue",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Prospex Octagon Diver, Blue",
+    "price": "1069.00"
+   },
+   "got": {
+    "name": "Prospex Octagon Diver, Blue",
+    "price": "1,069.00",
+    "brand": "Atelier Lou Bijouterie"
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://e4caps.com/collections/military-graphic/products/us-marine-veteran-flag-symbol",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "Карниз профильный металлический ML Трэк",
+    "brand": "e4Hats",
+    "price": "335.99"
+   },
+   "got": {
+    "name": "Карниз профильный металлический ML Трэк",
+    "price": "335.99",
+    "brand": "e4Hats"
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://karniz-spb.ru/product/karniz-profilnyj-metallicheskij-ml/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Карниз профильный металлический ML Трэк",
+    "price": "1552.00"
+   },
+   "got": {
+    "name": "Карниз профильный металлический ML Трэк",
+    "price": "1 552,00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://kids.die-frohnatur.de/collections/emaille-tassen/products/emaille-tasse-personalisiert-schulkind",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "Μεγαλειώδης Custom 18K χρυσό κοσμήματα για γάμο / αρραβωνιαστική τελετή ντουμπάι κοσμήματα μάρκες",
+    "brand": "die Frohnatur",
+    "price": "28.17"
+   },
+   "got": {
+    "name": "Μεγαλειώδης Custom 18K χρυσό κοσμήματα για γάμο / αρραβωνιαστική τελετή ντουμπάι κοσμήματα μάρκες",
+    "price": "28.17",
+    "brand": "die Frohnatur Shop"
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": 0.8,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://greek.18kgoldjewerlys.com/sale-12765986-magnificent-custom-18k-gold-jewelry-for-wedding-engagement-ceremony-dubai-jewelry-brands.html",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Μεγαλειώδης Custom 18K χρυσό κοσμήματα για γάμο / αρραβωνιαστική τελετή ντουμπάι κοσμήματα μάρκες",
+    "brand": "Shenzhen top luxury jewelry Co., Ltd"
+   },
+   "got": {
+    "name": "Μεγαλειώδης Custom 18K χρυσό κοσμήματα για γάμο / αρραβωνιαστική τελετή ντουμπάι κοσμήματα μάρκες",
+    "price": null,
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": 0.0
+   }
+  },
+  {
+   "url": "https://goldschmiede-krick.de/products/knauf-manschettenknoepfe-classic-04-aus-edelstahl-aus-unserer-werkstatt-5299",
+   "kind": "product",
+   "mutated": true,
+   "want": {
+    "name": "Sonajero con llama dientes",
+    "brand": "goldschmiede-krick.de",
+    "price": "546.78"
+   },
+   "got": {
+    "name": "Sonajero con llama dientes",
+    "price": "546.78",
+    "brand": "EU Widerrufsbutton"
+   },
+   "credit": {
+    "name": 1.0,
+    "brand": -0.25,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://happykidsstore.com.co/producto/sonajero-con-llama-dientes/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Sonajero con llama dientes",
+    "price": "19000"
+   },
+   "got": {
+    "name": "Sonajero con llama dientes",
+    "price": "19.000",
+    "brand": "Happy Kids Store"
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://boermansjuwelier.nl/product/rosegouden-memoirering/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Roségouden memoirering",
+    "price": "4150.00"
+   },
+   "got": {
+    "name": "Roségouden memoirering",
+    "price": "4.150,00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  },
+  {
+   "url": "https://grassfarmer.com/pt-BR/products/skunk-1-auto/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "Skunk #1 Autoflower",
+    "price": "17.5"
+   },
+   "got": {
+    "name": "Skunk #1 Autoflower",
+    "price": "60.00",
+    "brand": null
+   },
+   "credit": {
+    "name": 1.0,
+    "price": -0.25
+   }
+  },
+  {
+   "url": "https://edenirrigation.co.uk/product/ibc-2-in-5-1-cm-s60x6-cap-with-bsp-valve-and-hose-connector-wl/",
+   "kind": "product",
+   "mutated": false,
+   "want": {
+    "name": "IBC 2 in (5.1 cm) S60X6 Cap with BSP Valve and Hose Connector WL",
+    "price": "18.99"
+   },
+   "got": {
+    "name": "IBC 2 in (5.1 cm) S60X6 Cap with BSP Valve and Hose Connector WL",
+    "price": "18.99",
+    "brand": "s"
+   },
+   "credit": {
+    "name": 1.0,
+    "price": 1.0
+   }
+  }
+ ]
+}
