@@ -11,7 +11,7 @@ case "${1:-}" in
   wallets)
     btcli wallet create -w quarry -H validator
     for m in scout assayer; do btcli wallet new-hotkey -w quarry -H "$m"; done
-    echo "Now ask for test TAO in the Bittensor Discord (discord.gg/qasY3HA9F9), sent to the quarry coldkey above."
+    echo "Now ask for test TAO in the Bittensor Discord (discord.gg/bittensor), sent to the quarry coldkey above."
     ;;
   create)
     python -m quarry doctor --network test --wallet quarry/validator
