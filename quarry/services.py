@@ -152,5 +152,14 @@ def enabled(sid: str) -> bool:
     return all(os.environ.get(k) for s in SUBNETS if s["id"] == sid for k in s["needs"])
 
 
+_last: dict[str, str] = {}      # how each subnet's newest real call went; "" means it worked
+
+
+def report(sid: str, problem: str = "") -> None:
+    _last[sid] = problem.split(": ", 1)[-1]
+
+
 def status() -> list[dict]:
-    return [{**s, "on": enabled(s["id"])} for s in SUBNETS]
+    """A key alone does not mean a subnet works, so say what its last call did."""
+    return [{**s, "on": enabled(s["id"]), "works": None if s["id"] not in _last else not _last[s["id"]],
+             "problem": _last.get(s["id"], "")} for s in SUBNETS]

@@ -45,9 +45,10 @@ def run(kind: str, query: str = "", urls: list[str] | None = None) -> Iterator[d
         try:
             urls = [r["url"] for r in services.desearch(query, MAX_PAGES)]
         except services.ServiceError as exc:
+            services.report("desearch", str(exc))
             yield {"type": "error", "message": str(exc)}
             return
-        used.add("desearch")
+        used.add("desearch"); services.report("desearch")
         yield {"type": "step", "id": "desearch", "state": "done", "note": f"{len(urls)} pages found"}
 
     best = champion()
@@ -89,8 +90,8 @@ def run(kind: str, query: str = "", urls: list[str] | None = None) -> Iterator[d
             try:
                 out = services.chutes_fill(kind, g, _text(r["_view"]))
             except services.ServiceError as exc:
-                fail = str(exc); break
-            used.add("chutes")
+                fail = str(exc); services.report("chutes", fail); break
+            used.add("chutes"); services.report("chutes")
             for f in g:
                 if _on_page(f, out.get(f), r["_view"]):       # a model may only quote the page, never invent
                     r["cells"][f] = {"value": str(out[f])[:500], "by": "chutes"}; n += 1
@@ -107,8 +108,8 @@ def run(kind: str, query: str = "", urls: list[str] | None = None) -> Iterator[d
             try:
                 verdict = services.engy_check(kind, {k: c["value"] for k, c in r["cells"].items()}, _text(r["_view"]))
             except services.ServiceError as exc:
-                fail = str(exc); break
-            used.add("engy")
+                fail = str(exc); services.report("engy", fail); break
+            used.add("engy"); services.report("engy")
             for f, c in r["cells"].items():
                 if isinstance(verdict.get(f), bool):
                     c["checked"] = verdict[f]; ok += verdict[f]; bad += not verdict[f]
@@ -119,9 +120,10 @@ def run(kind: str, query: str = "", urls: list[str] | None = None) -> Iterator[d
                "rows": [_public(r) for r in rows]}
     yield {"type": "step", "id": "blockmachine", "state": "run"}
     try:
-        receipt["anchor"] = services.anchor(); used.add("blockmachine")
+        receipt["anchor"] = services.anchor(); used.add("blockmachine"); services.report("blockmachine")
         yield {"type": "step", "id": "blockmachine", "state": "done", "note": f"block {receipt['anchor']['block']:,}"}
     except services.ServiceError as exc:
+        services.report("blockmachine", str(exc))
         yield {"type": "step", "id": "blockmachine", "state": "fail", "note": str(exc)}
     receipt["sha256"] = hashlib.sha256(json.dumps(receipt, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     if good and services.enabled("hippius"):
@@ -129,9 +131,10 @@ def run(kind: str, query: str = "", urls: list[str] | None = None) -> Iterator[d
         try:
             bundle = {**receipt, "pages": {r["sha256"]: r["_raw"] for r in good}}
             receipt["stored"] = services.hippius_put(f"{receipt['sha256']}.json", json.dumps(bundle, ensure_ascii=False).encode())
-            used.add("hippius")
+            used.add("hippius"); services.report("hippius")
             yield {"type": "step", "id": "hippius", "state": "done", "note": "evidence stored"}
         except services.ServiceError as exc:
+            services.report("hippius", str(exc))
             yield {"type": "step", "id": "hippius", "state": "fail", "note": str(exc)}
     yield {"type": "done", "receipt": receipt, "subnets": sorted(used), "seconds": round(time.time() - t0, 1)}
 

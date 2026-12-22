@@ -159,7 +159,7 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; ma
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; } .dash h1 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.08; } .dash h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.12; letter-spacing: -.02em; margin-top: 72px; }
 .intro { color: #c9ccd2; max-width: 38em; margin-top: 12px; text-wrap: pretty; }
 .dash .ask { width: 100%; max-width: 820px; margin-top: 32px; }
-.nets { list-style: none; padding: 0; margin-top: 32px; } .nets li { display: grid; grid-template-columns: 2.4em 1fr 1.5fr minmax(13em, auto); gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule); font-size: 1.15rem; } .nets li > span { color: var(--dim); } .nets em { font-size: 1rem; color: var(--dim); } .nets em.on { color: var(--mint); }
+.nets { list-style: none; padding: 0; margin-top: 32px; } .nets li { display: grid; grid-template-columns: 2.4em 1fr 1.5fr minmax(13em, auto); gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule); font-size: 1.15rem; } .nets li > span { color: var(--dim); } .nets em { font-size: 1rem; color: var(--dim); } .nets em.on { color: var(--mint); } .nets em.bad { color: var(--amber); }
 @media (max-width: 1180px) { .dash .bar { grid-template-columns: 1fr auto; gap: 8px 16px; } .dash .bar > div { grid-column: 1 / -1; grid-row: 2; } .dash .bar small { grid-column: 1 / -1; } .dash .bench { grid-template-columns: minmax(0, 1fr); } .dash .foes { columns: 1; } }
 @media (max-width: 900px) {
   .nav .chain { display: none; } .network li { grid-template-columns: 2.2em 1fr; }

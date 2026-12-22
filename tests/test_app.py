@@ -57,3 +57,18 @@ def test_private_addresses_are_refused(monkeypatch):
     for u in ("http://127.0.0.1", "http://169.254.169.254/x", "http://[::1]/", "http://10.0.0.1", "file:///etc/passwd", "http://localhost:8000"):
         with pytest.raises(fetch.FetchError):
             fetch.page(u)
+
+
+def test_status_reports_what_really_happened(monkeypatch):
+    monkeypatch.setattr(services, "_last", {})
+    monkeypatch.setenv("ENGY_API_KEY", "k")
+    get = lambda: {s["id"]: (s["on"], s["works"], s["problem"]) for s in services.status()}
+    assert get()["engy"] == (True, None, "")            # a key is not proof
+    def broke(*a):
+        raise services.ServiceError("engy SN53: the account is out of credit")
+    monkeypatch.setattr(services, "engy_check", broke)
+    list(app.run("product", urls=["https://a.example"]))
+    assert get()["engy"] == (True, False, "the account is out of credit") and get()["blockmachine"] == (True, True, "")
+    monkeypatch.setattr(services, "engy_check", lambda *a: {"name": True})
+    list(app.run("product", urls=["https://a.example"]))
+    assert get()["engy"] == (True, True, "")

@@ -178,5 +178,5 @@ function Write() {
 }
 
 function Network({ subnets }) {
-  return <Glass className="panel" radius={26} bezel={22} depth={50} blur={7}><ul className="nets">{(subnets || []).map(s => <li key={s.id}><span className="num">{s.netuid}</span><b>{s.name}</b><span>{s.job}</span>{s.on ? <em className="on">Connected</em> : <em>Add <code>{s.needs[0]}</code> to .env</em>}</li>)}</ul></Glass>;
+  return <Glass className="panel" radius={26} bezel={22} depth={50} blur={7}><ul className="nets">{(subnets || []).map(s => <li key={s.id}><span className="num">{s.netuid}</span><b>{s.name}</b><span>{s.job}</span>{!s.on ? <em>Add <code>{s.needs[0]}</code> to .env</em> : s.works ? <em className="on">Working</em> : s.works === false ? <em className="bad">{s.problem[0].toUpperCase() + s.problem.slice(1)}</em> : <em>Ready, not used yet</em>}</li>)}</ul></Glass>;
 }
