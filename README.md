@@ -10,7 +10,7 @@ Built for the [2026 Bittensor Global Hackathon](https://www.hackquest.io/hackath
 | Developer Tools | `quarry/kit.py`, `redteam.py`, `sandbox.py`. Guide: [docs/kit.md](docs/kit.md) |
 | Build with Subnets | `quarry/app.py`, `services.py`, `web/`. Uses SN22, SN64, SN53, SN75 and SN19 |
 
-**Status:** the whole protocol runs locally with real miner servers and a real validator. Request signing is checked against the Bittensor SDK. It is **not yet registered on testnet**; see [Go to testnet](#go-to-testnet).
+**Status:** the whole protocol runs locally with real miner servers and a real validator. Request signing is checked against the Bittensor SDK. Quarry is registered on Bittensor testnet as **NetUID 800**. No scored round has run on chain yet; see [Testnet](#testnet).
 
 ## Run it
 
@@ -62,7 +62,9 @@ Scores move between rounds because the pages do: assayer scored between 0.61 and
 
 Use `python -m quarry ...` if the script is not on your path.
 
-## Go to testnet
+## Testnet
+
+Quarry is **NetUID 800** on Bittensor testnet. Check it with `btcli subnet show 800 --network test`. To register your own copy:
 
 Needs Linux, macOS or WSL, plus about 1 test TAO for the subnet and a little for each miner. Mining needs a port reachable from the internet.
 

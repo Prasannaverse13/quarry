@@ -103,7 +103,7 @@ def wallet(who: str = Depends(signed_in)):
 def state():
     f = ROOT / "data" / "round.json"
     return {"round": json.loads(f.read_text(encoding="utf-8")) if f.exists() else None,
-            "subnets": services.status(), "champion": product.champion()["name"]}
+            "subnets": services.status(), "netuid": services.TESTNET_NETUID, "champion": product.champion()["name"]}
 
 
 @api.get("/api/chain")

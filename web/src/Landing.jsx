@@ -31,7 +31,7 @@ export default function Landing({ state, chain, down, me, enter }) {
         <section className="close">
           <Lines>{['The web is raw.', 'Quarry it.']}</Lines>
           <div className="closing">{go}</div>
-          <footer><span className="brand"><Mark />Quarry</span><a href="/api/docs">API reference</a><a href="https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon" target="_blank" rel="noreferrer noopener">2026 Bittensor Global Hackathon</a></footer>
+          <footer><span className="brand"><Mark />Quarry</span>{state?.netuid && <span>Testnet NetUID {state.netuid}</span>}<a href="/api/docs">API reference</a><a href="https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon" target="_blank" rel="noreferrer noopener">2026 Bittensor Global Hackathon</a></footer>
         </section>
       </main>
     </>

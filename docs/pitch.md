@@ -14,7 +14,9 @@
 
 **Beyond emissions.** API revenue buys back the subnet's token. Private rounds pay miners directly.
 
-**Roadmap.** Testnet with outside miners; more page types (jobs, events, recipes); pages that need JavaScript; a hand-labelled test set for sites without JSON-LD; mainnet.
+**Status.** Registered on Bittensor testnet as NetUID 800.
+
+**Roadmap.** Testnet rounds with outside miners; more page types (jobs, events, recipes); pages that need JavaScript; a hand-labelled test set for sites without JSON-LD; mainnet.
 
 ## Three-minute demo
 

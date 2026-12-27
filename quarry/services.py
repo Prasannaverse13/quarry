@@ -139,6 +139,8 @@ def hippius_put(name: str, body: bytes) -> str:
     return f"s3:/{path}"
 
 
+TESTNET_NETUID = 800      # Quarry's own subnet on Bittensor testnet
+
 SUBNETS = [
     {"id": "desearch", "netuid": 22, "name": "Desearch", "job": "Finds the pages", "needs": ["DESEARCH_API_KEY"]},
     {"id": "chutes", "netuid": 64, "name": "Chutes", "job": "Fills the gaps", "needs": ["CHUTES_API_KEY"]},
