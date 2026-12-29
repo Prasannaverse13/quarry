@@ -140,7 +140,7 @@ function Testnet({ t }) {
         {[...t.miners.map(m => ({ ...m, key: m.uid, note: `UID ${m.uid}, ${pct(m.weight)} of the weight` })), { key: 'base', name: 'baseline', score: t.baseline, note: 'Free to everyone, earns nothing', base: true }].map((m, i) =>
           <div className={`bar ${m.base ? 'base' : ''}`} key={m.key} style={{ '--i': i, '--w': Math.max(0, m.score) }}><b>{m.name}</b><div><i /></div><span className="num">{m.score.toFixed(2)}</span><small>{m.note}</small></div>)}
       </div>
-      <p className="fine">Each miner published its code’s fingerprint before the pages were drawn. Check it yourself: <code>btcli subnets metagraph {t.netuid} --network test</code></p></Glass>
+      <p className="fine">Each miner published its code’s fingerprint before the pages were drawn. Check it yourself: <code>btcli query weights --netuid {t.netuid} --network test</code></p></Glass>
       <h2>Our own round, with attackers added</h2>
     </>
   );

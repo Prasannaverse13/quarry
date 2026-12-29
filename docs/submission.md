@@ -24,13 +24,13 @@ The scoring engine is also a kit: one command creates a new code-competition sub
 
 - **Testnet round:** at block 8,767,440 on NetUID 800, two miners committed code fingerprints, then the validator drew 120 unseen sites, ran both programs and set weights on chain. The best miner scored 0.56, the second 0.44 and the free baseline 0.33. We ran all three programs ourselves, on one laptop.
 
-- The app runs locally with Bittensor wallet sign-in. Hippius storage and blockmachine timestamps work live.
+- The app runs locally with Bittensor wallet sign-in. Desearch topic search, Hippius storage and blockmachine timestamps work live.
 - **Attack test:** in a separate off-chain round on 120 other sites, 15 cheating programs earned nothing. The best miner scored 0.71 there; scores move with the pages.
 
 **What does not work yet**
 
 - No outside miners or validators have joined.
-- The app's Desearch, Chutes and engy steps are built, but have not completed a live call because those accounts have no credit.
+- The app's Chutes and engy steps are built, but have not completed a live call because those accounts have no credit.
 - Accuracy on sites without built-in labels is not measured yet.
 
 **Pitch and go-to-market:** https://github.com/Prasannaverse13/quarry/blob/main/docs/pitch.md

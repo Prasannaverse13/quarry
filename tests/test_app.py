@@ -72,3 +72,10 @@ def test_status_reports_what_really_happened(monkeypatch):
     monkeypatch.setattr(services, "engy_check", lambda *a: {"name": True})
     list(app.run("product", urls=["https://a.example"]))
     assert get()["engy"] == (True, True, "")
+
+
+def test_desearch_asks_for_a_count_the_api_accepts(monkeypatch):
+    sent = {}
+    monkeypatch.setenv("DESEARCH_API_KEY", "k")
+    monkeypatch.setattr(services, "_call", lambda *a, **kw: sent.update(kw["json"]) or {"results": [{"url": f"https://x.com/{i}"} for i in range(10)]})
+    assert len(services.desearch("pens", 8)) == 8 and sent["count"] == 10

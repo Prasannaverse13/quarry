@@ -74,7 +74,7 @@ Use `python -m quarry ...` if the script is not on your path.
 
 ## Testnet
 
-Quarry is **NetUID 800** on Bittensor testnet. Check it with `btcli subnets metagraph 800 --network test`. Miners there are only reachable while we run them, and their recorded address is on our home network. To register your own copy:
+Quarry is **NetUID 800** on Bittensor testnet. Check it with `btcli query weights --netuid 800 --network test`. Miners there are only reachable while we run them, and their recorded address is on our home network. To register your own copy:
 
 Needs Linux, macOS or WSL, plus about 1 test TAO for the subnet and a little for each miner. To be scored by other people's validators, a miner needs a port reachable from the internet. `scripts/publish_round.py` turns a validator's saved round into `data/testnet.json`.
 

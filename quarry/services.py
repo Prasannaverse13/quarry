@@ -48,9 +48,9 @@ def _call(who: str, method: str, url: str, **kw) -> dict:
 
 # SN22 ------------------------------------------------------------------------
 def desearch(query: str, count: int = 6) -> list[dict]:
-    d = _call("Desearch SN22", "POST", "https://api.desearch.ai/search", json={"query": query, "count": count},
-              headers={**UA, "Authorization": os.environ["DESEARCH_API_KEY"]})
-    return [{"url": r["url"], "title": r.get("title", "")} for r in d.get("results", []) if r.get("url")]
+    d = _call("Desearch SN22", "POST", "https://api.desearch.ai/search", headers={**UA, "Authorization": os.environ["DESEARCH_API_KEY"]},
+              json={"query": query, "count": -(-count // 5) * 5})       # it only accepts multiples of five
+    return [{"url": r["url"], "title": r.get("title", "")} for r in d.get("results", []) if r.get("url")][:count]
 
 
 # SN64 and SN53 speak the same protocol ---------------------------------------
