@@ -22,7 +22,7 @@ const current = () => TABS.some(t => t[0] === location.hash.slice(1)) ? location
 export default function Dashboard({ state, chain, down, me, busy, home, disconnect }) {
   const [tab, setTab] = useState(current);
   useEffect(() => { const f = () => { setTab(current()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
-  const body = { extract: <Extract busy={busy} subnets={state?.subnets} />, miner: <Write />, board: state && <Board round={state.round} netuid={state.netuid} />, subnets: <Network subnets={state?.subnets} netuid={state?.netuid} /> };
+  const body = { extract: <Extract busy={busy} subnets={state?.subnets} />, miner: <Write />, board: state && <Board round={state.round} testnet={state.testnet} />, subnets: <Network subnets={state?.subnets} netuid={state?.netuid} /> };
   return (
     <div className="dash">
       <Glass as="header" className="side" radius={28} bezel={22} depth={46} blur={9}>
@@ -130,17 +130,34 @@ function Results({ job, subnets }) {
 }
 
 const WHY = { copy: 'Caught copying', 'late-commit': 'Too late', 'bad-commit': 'Wrong fingerprint', 'below-baseline': 'No better than the free baseline', rejected: 'Rejected' };
-function Board({ round, netuid }) {
+function Testnet({ t }) {
+  const [ref, seen] = useSeen();
+  return (
+    <>
+      <h2>On testnet, NetUID {t.netuid}</h2>
+      <p className="intro">Round at block {t.block.toLocaleString('en')}, on {t.sites} unseen sites. We ran both miners and the validator ourselves, on one laptop.</p>
+      <Glass className="panel" radius={26} bezel={22} depth={50} blur={7}><div ref={ref} className={`bars ${seen ? 'in' : ''}`}>
+        {[...t.miners.map(m => ({ ...m, key: m.uid, note: `UID ${m.uid}, ${pct(m.weight)} of the weight` })), { key: 'base', name: 'baseline', score: t.baseline, note: 'Free to everyone, earns nothing', base: true }].map((m, i) =>
+          <div className={`bar ${m.base ? 'base' : ''}`} key={m.key} style={{ '--i': i, '--w': Math.max(0, m.score) }}><b>{m.name}</b><div><i /></div><span className="num">{m.score.toFixed(2)}</span><small>{m.note}</small></div>)}
+      </div>
+      <p className="fine">Each miner published its code’s fingerprint before the pages were drawn. Check it yourself: <code>btcli subnets metagraph {t.netuid} --network test</code></p></Glass>
+      <h2>Our own round, with attackers added</h2>
+    </>
+  );
+}
+
+function Board({ round, testnet }) {
   const [ref, seen] = useSeen();
   if (!round) return <p className="lead">No round has been run yet. Run one with <code>python -m quarry round</code>.</p>;
   const paid = round.rows.filter(r => !r.attack), bad = round.rows.filter(r => r.attack);
   return (
     <div className="board">
+      {testnet && <Testnet t={testnet} />}
       <Glass className="panel" radius={26} bezel={22} depth={50} blur={7}><div ref={ref} className={`bars ${seen ? 'in' : ''}`}>
         {[...paid.map(r => ({ ...r, note: `${pct(r.weight)} of rewards` })), { label: 'baseline', score: round.baseline, note: 'Free to everyone, earns nothing', base: true }].map((r, i) =>
           <div className={`bar ${r.base ? 'base' : ''}`} key={r.label} style={{ '--i': i, '--w': Math.max(0, r.score) }}><b>{r.label}</b><div><i /></div><span className="num">{r.score.toFixed(2)}</span><small>{r.note}</small></div>)}
       </div>
-      <p className="fine">Score is the average across five fields on {round.sites} unseen sites: 1 is perfect, blanks score 0, wrong answers cost 0.25. This round ran on our own machine. Quarry’s testnet subnet is NetUID {netuid}.</p></Glass>
+      <p className="fine">Score is the average across five fields on {round.sites} unseen sites: 1 is perfect, blanks score 0, wrong answers cost 0.25. This round ran on our own machine, off chain.</p></Glass>
       <h2>{bad.length} ways to cheat, {round.captured === 0 ? 'none of them paid' : `${pct(round.captured)} of rewards lost`}</h2>
       <p className="intro">We attack our own scoring every round. These are real programs run through the same code a validator uses.</p>
       <Glass className="panel" radius={26} bezel={22} depth={50} blur={7}><ul className="foes">{bad.map((r, i) => <Rise as="li" key={r.uid} style={{ '--i': i % 5 }}><b>{r.label}</b><span>{r.attack}</span><em>{r.errors?.fuel > 60 ? 'Stopped by the compute limit' : r.errors?.memory > 60 ? 'Stopped by the memory limit' : WHY[r.status] || 'Paid'}</em></Rise>)}</ul></Glass>

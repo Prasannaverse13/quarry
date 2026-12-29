@@ -4,7 +4,7 @@ import pytest
 
 from helpers import OfflineTask
 from quarry.__main__ import honest_miners
-from quarry.chain import LocalChain, drand_round_after
+from quarry.chain import BittensorChain, LocalChain, drand_round_after
 from quarry.miner import Miner
 from quarry.validator import Validator
 
@@ -56,3 +56,22 @@ def test_beacon_is_published_after_the_boundary():
     n = drand_round_after(ts)
     published = DRAND_GENESIS + (n - 1) * DRAND_PERIOD
     assert ts + 30 <= published <= ts + 40
+
+
+@pytest.mark.parametrize("message, calls", [("Transaction is temporarily banned", 3), ("Not enough balance", 1)])
+def test_only_wallet_collisions_are_retried(message, calls):
+    class SdkError(Exception):
+        pass
+
+    class Sub:
+        n = 0
+
+        def execute(self, *_):
+            self.n += 1
+            raise SdkError(message)
+
+    chain = object.__new__(BittensorChain)
+    chain.sub, chain.wallet, chain.bt = Sub(), None, type("bt", (), {"BittensorError": SdkError})
+    with pytest.raises(SdkError):
+        chain._do(None, wait=0)
+    assert chain.sub.n == calls

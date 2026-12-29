@@ -1,0 +1,51 @@
+{
+ "netuid": 800,
+ "block": 8767440,
+ "drand_round": 35250083,
+ "seed": "0d2d04d296af7906732a43ba24b198324dcea6d58d4052cee03cfeefd711e4d0",
+ "sites": 120,
+ "baseline": 0.33135806364631337,
+ "weights": {
+  "2": 0.8174438775271657,
+  "1": 0.1825561224728343
+ },
+ "finished": 1798553714,
+ "miners": [
+  {
+   "uid": 2,
+   "name": "assayer",
+   "hotkey": "5C4uwTTX6135KkPneaweXutfQPYuiXpCv6ZMnNmtbwvzg9Yk",
+   "committed_at": 8767260,
+   "commitment": "57cd0011b407c6453ff62a119aa3476cf4b34f28871cfe821822417bc41b3f31",
+   "score": 0.5622923695332344,
+   "uplift": 0.3453781363853394,
+   "weight": 0.8174438775271657,
+   "status": "ok",
+   "cells": {
+    "article.author": 0.48902439024390243,
+    "article.headline": 0.6597849217206263,
+    "product.brand": 0.1810344827586207,
+    "product.name": 0.7839436343383712,
+    "product.price": 0.6976744186046512
+   }
+  },
+  {
+   "uid": 1,
+   "name": "scout",
+   "hotkey": "5D5KTpgFcVRGFp5N7NCZ4oHRhuurVKCUn9UDoferAtwsYWxD",
+   "committed_at": 8767254,
+   "commitment": "aa1f65856c8ed9f7c0efd4f958ad735677c195e265ae42426a5b04d72b363d84",
+   "score": 0.44049146270455647,
+   "uplift": 0.16321650366918597,
+   "weight": 0.1825561224728343,
+   "status": "ok",
+   "cells": {
+    "article.author": 0.34146341463414637,
+    "article.headline": 0.601388888888889,
+    "product.brand": 0.0,
+    "product.name": 0.7596050099997469,
+    "product.price": 0.5
+   }
+  }
+ ]
+}

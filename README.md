@@ -10,7 +10,7 @@ Built for the [2026 Bittensor Global Hackathon](https://www.hackquest.io/hackath
 | Developer Tools | `quarry/kit.py`, `redteam.py`, `sandbox.py`. Guide: [docs/kit.md](docs/kit.md) |
 | Build with Subnets | `quarry/app.py`, `services.py`, `web/`. Uses SN22, SN64, SN53, SN75 and SN19 |
 
-**Status:** the whole protocol runs locally with real miner servers and a real validator. Request signing is checked against the Bittensor SDK. Quarry is registered on Bittensor testnet as **NetUID 800**. No scored round has run on chain yet; see [Testnet](#testnet).
+**Status:** live on Bittensor testnet as **NetUID 800**. The first scored round ran at block 8,767,440, with both miners and the validator run by us on one laptop. No outside miners have joined yet. See [Testnet](#testnet).
 
 ## Run it
 
@@ -38,7 +38,17 @@ Pasting links works with no keys. Copy `.env.example` to `.env` to switch on the
 
 ## Results
 
-`python -m quarry round` runs all of this on real pages and writes `data/round.json`. The committed file is drand round 35041450, 120 sites:
+**On testnet**, block 8,767,440, drand round 35250083, 120 sites:
+
+| | Score | Weight |
+| --- | --- | --- |
+| assayer (UID 2) | 0.562 | 82% |
+| scout (UID 1) | 0.440 | 18% |
+| Free baseline | 0.331 | |
+
+Commitments, scores and weights are in `data/testnet.json`.
+
+**Off chain, with attackers added.** `python -m quarry round` runs all of this on real pages and writes `data/round.json`. The committed file is drand round 35041450, 120 sites:
 
 | | Score |
 | --- | --- |
@@ -47,7 +57,7 @@ Pasting links works with no keys. Copy `.env.example` to `.env` to switch on the
 | Free baseline | 0.332 |
 | Rewards captured by 15 attackers | 0% |
 
-Scores move between rounds because the pages do: assayer scored between 0.61 and 0.72 across four rounds. The miner was improved between some of them.
+Scores move between rounds because the pages do: assayer has scored between 0.56 and 0.72 across five rounds. The miner was improved between some of the earlier ones.
 
 ## Commands
 
@@ -64,9 +74,9 @@ Use `python -m quarry ...` if the script is not on your path.
 
 ## Testnet
 
-Quarry is **NetUID 800** on Bittensor testnet. Check it with `btcli subnet show 800 --network test`. To register your own copy:
+Quarry is **NetUID 800** on Bittensor testnet. Check it with `btcli subnets metagraph 800 --network test`. Miners there are only reachable while we run them, and their recorded address is on our home network. To register your own copy:
 
-Needs Linux, macOS or WSL, plus about 1 test TAO for the subnet and a little for each miner. Mining needs a port reachable from the internet.
+Needs Linux, macOS or WSL, plus about 1 test TAO for the subnet and a little for each miner. To be scored by other people's validators, a miner needs a port reachable from the internet. `scripts/publish_round.py` turns a validator's saved round into `data/testnet.json`.
 
 ```bash
 pip install -e ".[chain]"
@@ -81,6 +91,7 @@ scripts/testnet.sh join NETUID
 pytest                        # offline, about a minute
 bash scripts/check_linux.sh   # real Bittensor signatures and testnet reads
 node scripts/shots.mjs        # wallet flow in Chrome; needs the server on port 8017
+node scripts/demo.mjs         # record the demo video; also needs FFMPEG=path/to/ffmpeg
 ```
 
 ## Known limits

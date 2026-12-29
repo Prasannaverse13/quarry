@@ -16,6 +16,7 @@ DRAND_GENESIS, DRAND_PERIOD = 1692803367, 3
 DRAND_HOSTS = ("https://api.drand.sh", "https://api2.drand.sh", "https://drand.cloudflare.com")
 ROUND_BLOCKS = 360
 PREFIX = "quarry1:"
+POOL_CLASH = ("temporarily banned", "priority is too low", "transaction is outdated")
 
 
 @dataclass
@@ -82,10 +83,17 @@ class BittensorChain:
         data, block = get("data") or get("commitment"), get("block")
         return (int(block), str(data)[len(PREFIX):]) if data and block and str(data).startswith(PREFIX) else None
 
-    def _do(self, intent):
-        r = self.sub.execute(intent, self.wallet)
-        r.raise_for_failure()
-        return r
+    def _do(self, intent, wait: float = 15):
+        """Two programs sharing a coldkey can pick the same nonce; the pool then refuses one before it runs."""
+        for left in (2, 1, 0):
+            try:
+                r = self.sub.execute(intent, self.wallet)
+                r.raise_for_failure()
+                return r
+            except self.bt.BittensorError as exc:
+                if not left or not any(m in str(exc).lower() for m in POOL_CLASH):
+                    raise
+                time.sleep(wait)
 
     def commit(self, digest: str):
         return self._do(self.bt.SetChannelCommitment(netuid=self.netuid, data=PREFIX + digest))
