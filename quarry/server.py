@@ -23,7 +23,7 @@ api = FastAPI(title="Quarry", docs_url="/api/docs", openapi_url="/api/openapi.js
 _busy = threading.BoundedSemaphore(3)       # extraction and scoring are CPU heavy
 _chain: dict = {"at": 0.0, "value": None}
 _chain_lock = threading.Lock()
-_sessions = auth.Sessions()
+_sessions = auth.Sessions(secret=os.environ.get("QUARRY_SECRET", ""))
 COOKIE, LOCAL = "quarry_session", {"localhost", "127.0.0.1", "testserver"}
 
 
@@ -42,7 +42,7 @@ class ChallengeIn(BaseModel):
 
 
 class LoginIn(BaseModel):
-    nonce: str = Field(max_length=64)
+    nonce: str = Field(max_length=1000)
     signature: str = Field(max_length=200)
 
 

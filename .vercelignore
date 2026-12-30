@@ -1,0 +1,15 @@
+# Upload only what the live site needs; everything else, .env included, stays here.
+/*
+!/api
+!/quarry
+!/miners
+!/data
+!/web
+!/pyproject.toml
+!/README.md
+!/LICENSE
+!/vercel.json
+web/node_modules
+web/dist
+__pycache__
+.env*

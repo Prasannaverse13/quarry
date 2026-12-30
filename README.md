@@ -8,7 +8,7 @@
 ![Bittensor testnet: NetUID 800](https://img.shields.io/badge/Bittensor_testnet-NetUID_800-f3c27a)
 ![License: MIT](https://img.shields.io/badge/license-MIT-a9e5c8)
 
-**[Watch the 2-minute demo](https://youtu.be/H9arIwDALsA)** · [Run it](#run-it) · [Architecture](#architecture) · [Testnet proof](#testnet-proof) · [Integrations](#integrations) · [Mechanism](docs/mechanism.md) · [Developer kit](docs/kit.md) · [Pitch](docs/pitch.md)
+**[Try the live app](https://quarry-lime.vercel.app)** · **[Watch the 2-minute demo](https://youtu.be/H9arIwDALsA)** · [Run it](#run-it) · [Architecture](#architecture) · [Testnet proof](#testnet-proof) · [Integrations](#integrations) · [Mechanism](docs/mechanism.md) · [Developer kit](docs/kit.md) · [Pitch](docs/pitch.md)
 
 ![Quarry home page](docs/images/home.jpg)
 
@@ -143,7 +143,9 @@ Screenshots are from the running app, signed in with a test wallet.
 
 ## Run it
 
-You need Python 3.10+ and Node 22+. No keys are needed to start.
+**Online:** [quarry-lime.vercel.app](https://quarry-lime.vercel.app). Connect a wallet, then paste links or grade a miner. The live site has no API keys yet, so topic search and evidence storage need a local copy with your own keys.
+
+**On your computer:** you need Python 3.10+ and Node 22+. No keys are needed to start.
 
 ```bash
 git clone https://github.com/Prasannaverse13/quarry && cd quarry
@@ -166,6 +168,10 @@ Pasting links works without keys. To switch on the other subnets, copy `.env.exa
 | `HIPPIUS_ACCESS_KEY`, `HIPPIUS_SECRET_KEY`, `HIPPIUS_BUCKET` | Storing evidence |
 
 blockmachine needs no key.
+
+### Host it
+
+`vercel.json` deploys the app to Vercel with `vercel deploy --prod`. Set `QUARRY_DOMAIN` to the site's name and `QUARRY_SECRET` to a long random string first, or sign-in will not work.
 
 ### Commands
 
@@ -207,7 +213,7 @@ Our own miners are reachable only while we run them, and their recorded address 
 ### Tests
 
 ```bash
-pytest                        # 57 tests, offline, about a minute
+pytest                        # 58 tests, offline, about a minute
 bash scripts/check_linux.sh   # real Bittensor signatures and testnet reads
 node scripts/shots.mjs        # wallet flow in Chrome; needs the server on port 8017
 ```
@@ -219,12 +225,13 @@ GitHub runs the tests and the web build on every push.
 ```
 quarry/      subnet, developer kit, server and command line
   vendor/    QuickJS compiled to WebAssembly
+api/         entry point for Vercel
 miners/      baseline.js, scout.js, assayer.js
 web/         React app
 examples/    a second subnet built with the same kit
 data/        results of the testnet round and the attack round
 scripts/     testnet setup, checks, diagram
-tests/       57 tests
+tests/       58 tests
 docs/        mechanism, kit guide, pitch, submission text
 ```
 
@@ -234,7 +241,7 @@ docs/        mechanism, kit guide, pitch, submission text
 | --- | --- |
 | Overview and track | Top of this page; Build a Subnet |
 | Open-source repository with setup steps | [Run it](#run-it), MIT licence |
-| Working prototype | [The app](#the-app) and [Testnet proof](#testnet-proof) |
+| Working prototype | [Live app](https://quarry-lime.vercel.app), [The app](#the-app) and [Testnet proof](#testnet-proof) |
 | Demo video | [youtu.be/H9arIwDALsA](https://youtu.be/H9arIwDALsA) |
 | Testnet deployment | NetUID **800** |
 | Pitch and go-to-market | [docs/pitch.md](docs/pitch.md) |

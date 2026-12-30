@@ -5,8 +5,11 @@ starts after an sr25519 signature over a message this server wrote for this site
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import hashlib
+import hmac
+import json
 import secrets
 import threading
 import time
@@ -49,34 +52,58 @@ def address_of(key: bytes) -> str:
 
 
 class Sessions:
-    """Held in memory: restarting the server signs everyone out."""
+    """Signed tokens, so any copy of the server that shares `secret` accepts them.
 
-    def __init__(self, now=time.time):
+    Without a secret a random one is made, and restarting signs everyone out. Spent challenges and
+    signed-out sessions are remembered by each server on its own; elsewhere they last until they expire.
+    """
+
+    def __init__(self, now=time.time, secret: str = ""):
         self.now, self.lock = now, threading.Lock()
-        self.pending: dict[str, tuple[float, bytes, str]] = {}
-        self.live: dict[str, tuple[float, str]] = {}
+        self.secret = secret.encode() or secrets.token_bytes(32)
+        self.dead: dict[str, float] = {}
 
-    def _trim(self, d: dict) -> None:
-        for k in [k for k, v in d.items() if v[0] <= self.now()]:
-            del d[k]
-        while len(d) >= KEEP:
-            del d[next(iter(d))]
+    def _seal(self, use: str, ttl: int, *parts: str) -> str:
+        body = json.dumps([use, self.now() + ttl, secrets.token_hex(16), *parts]).encode()
+        return base64.urlsafe_b64encode(body).decode() + "." + hmac.new(self.secret, body, hashlib.sha256).hexdigest()
+
+    def _open(self, use: str, token: str) -> list | None:
+        """The token's parts, or None if it is forged, expired, spent, or made for something else."""
+        try:
+            text, _, mark = token.partition(".")
+            body = base64.b64decode(text, altchars=b"-_", validate=True)
+            if not hmac.compare_digest(hmac.new(self.secret, body, hashlib.sha256).hexdigest(), mark):
+                return None
+        except (ValueError, TypeError):
+            return None
+        kind, due, uid, *parts = json.loads(body)
+        with self.lock:
+            return [uid, due, *parts] if kind == use and due > self.now() and uid not in self.dead else None
+
+    def _kill(self, uid: str, due: float) -> bool:
+        """True the first time only."""
+        with self.lock:
+            if uid in self.dead:
+                return False
+            for k in [k for k, t in self.dead.items() if t <= self.now()]:
+                del self.dead[k]
+            while len(self.dead) >= KEEP:
+                del self.dead[next(iter(self.dead))]
+            self.dead[uid] = due
+            return True
 
     def challenge(self, address: str, domain: str) -> dict:
-        key, nonce = public_key(address.strip()), secrets.token_hex(16)
+        who = address_of(public_key(address.strip()))
         at = dt.datetime.fromtimestamp(self.now(), dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
         message = (f"Sign in to Quarry at {domain}\n\nThis only proves you own the wallet. It moves no TAO and costs nothing.\n\n"
-                   f"Wallet: {address_of(key)}\nIssued: {at}\nNonce: {nonce}")
-        with self.lock:
-            self._trim(self.pending)
-            self.pending[nonce] = (self.now() + CHALLENGE_TTL, key, message)
-        return {"nonce": nonce, "message": message}
+                   f"Wallet: {who}\nIssued: {at}\nNonce: {secrets.token_hex(16)}")
+        return {"nonce": self._seal("challenge", CHALLENGE_TTL, who, message), "message": message}
 
     def login(self, nonce: str, signature: str) -> tuple[str, str]:
-        with self.lock:
-            due, key, message = self.pending.pop(nonce, (0, b"", ""))      # one try per challenge
-        if due <= self.now():
+        found = self._open("challenge", nonce)
+        if not found or not self._kill(found[0], found[1]):      # one try per challenge
             raise AuthError("That sign-in request expired. Try again.")
+        who, message = found[2:]
         try:
             sig = bytes.fromhex(signature.removeprefix("0x"))
         except ValueError:
@@ -85,22 +112,18 @@ class Sessions:
             sig = sig[1:]
         # Wallets wrap raw messages like this so a signature can never double as a transaction.
         try:
-            good = len(sig) == 64 and sr25519.verify(sig, b"<Bytes>" + message.encode() + b"</Bytes>", key)
+            good = len(sig) == 64 and sr25519.verify(sig, b"<Bytes>" + message.encode() + b"</Bytes>", public_key(who))
         except ValueError:                      # not an sr25519 signature or key at all
             good = False
         if not good:
             raise AuthError("The signature does not match that wallet.")
-        token, who = secrets.token_urlsafe(32), address_of(key)
-        with self.lock:
-            self._trim(self.live)
-            self.live[token] = (self.now() + SESSION_TTL, who)
-        return token, who
+        return self._seal("session", SESSION_TTL, who), who
 
     def who(self, token: str | None) -> str | None:
-        with self.lock:
-            due, address = self.live.get(token or "", (0, None))
-        return address if due > self.now() else None
+        found = self._open("session", token or "")
+        return found[2] if found else None
 
     def logout(self, token: str | None) -> None:
-        with self.lock:
-            self.live.pop(token or "", None)
+        found = self._open("session", token or "")
+        if found:
+            self._kill(found[0], found[1])

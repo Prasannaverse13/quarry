@@ -83,3 +83,13 @@ def test_unknown_domains_cannot_relay(web, monkeypatch):
     assert ask("quarry-login.example").status_code == 400
     monkeypatch.setenv("QUARRY_DOMAIN", "quarry.example")
     assert "at quarry.example\n" in ask("quarry.example").json()["message"]
+
+def test_servers_sharing_a_secret_accept_each_others_tokens():
+    a, b, other = auth.Sessions(secret="s"), auth.Sessions(secret="s"), auth.Sessions(secret="t")
+    c = a.challenge(ME, "quarry.example"); token, _ = b.login(c["nonce"], sign(c["message"]))
+    assert a.who(token) == b.who(token) == ME and other.who(token) is None
+    body, mark = token.split(".")
+    for forged in ("", ".", body, f"{body}.{'0' * 64}", f"{body[:-4]}AAAA.{mark}", "\u00e9.\u00e9", c["nonce"]):
+        assert a.who(forged) is None                # nor can a challenge be used as a session
+    with pytest.raises(auth.AuthError):
+        a.login(token, sign(c["message"]))
