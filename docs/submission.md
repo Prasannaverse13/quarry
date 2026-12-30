@@ -26,7 +26,7 @@ The scoring engine is also a kit: one command creates a new code-competition sub
 
 - **Testnet round:** at block 8,767,440 on NetUID 800, two miners committed code fingerprints, then the validator drew 120 unseen sites, ran both programs and set weights on chain. The best miner scored 0.56, the second 0.44 and the free baseline 0.33. We ran all three programs ourselves, on one laptop.
 
-- **App:** online with Bittensor wallet sign-in, extraction from links, blockmachine timestamps and miner grading. Desearch topic search and Hippius storage work in a local copy with keys.
+- **App:** online with Bittensor wallet sign-in, Desearch topic search, extraction, Hippius storage, blockmachine timestamps and miner grading.
 - **Attack test:** in a separate off-chain round on 120 other sites, 15 cheating programs earned nothing. The best miner scored 0.71 there; scores move with the pages.
 
 **What does not work yet**

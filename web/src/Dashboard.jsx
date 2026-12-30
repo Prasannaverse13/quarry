@@ -122,7 +122,7 @@ function Results({ job, subnets }) {
         </table></div>
       </Glass>}
       {job.done && rows.length > 0 && <div className="after">
-        <p>{rows.length} {rows.length === 1 ? 'page' : 'pages'} in {job.done.seconds}s{receipt.anchor && <>, stamped with Bittensor block {receipt.anchor.block.toLocaleString('en')}</>}.{subnets?.some(s => !s.on) && <> Add keys in <code>.env</code> to switch on {subnets.filter(s => !s.on).map(s => s.name).join(', ')}.</>}</p>
+        <p>{rows.length} {rows.length === 1 ? 'page' : 'pages'} in {job.done.seconds}s{receipt.anchor && <>, stamped with Bittensor block {receipt.anchor.block.toLocaleString('en')}</>}.{subnets?.some(s => !s.on) && <> Not switched on here: {subnets.filter(s => !s.on).map(s => s.name).join(', ')}.</>}</p>
         <div><button className="go" onClick={csv}>Download CSV</button><button className="quiet" onClick={() => save('quarry-receipt.json', 'application/json', JSON.stringify(receipt, null, 2))}>Download receipt</button></div>
       </div>}
     </div>

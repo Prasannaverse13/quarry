@@ -93,3 +93,13 @@ def test_servers_sharing_a_secret_accept_each_others_tokens():
         assert a.who(forged) is None                # nor can a challenge be used as a session
     with pytest.raises(auth.AuthError):
         a.login(token, sign(c["message"]))
+
+def test_daily_limit(web, monkeypatch):
+    monkeypatch.setattr(server, "_used", {})
+    monkeypatch.setattr(server.product, "run", lambda *a: iter([{"type": "done"}]))
+    monkeypatch.setenv("QUARRY_DAILY", "2")
+    connect(web)
+    go = lambda: web.post("/api/run", json={"kind": "product", "urls": ["https://a.example"]}).status_code
+    assert [go() for _ in range(6)] == [200, 200, 429, 429, 429, 429]      # and refusals free their slot
+    monkeypatch.setenv("QUARRY_DAILY", "")
+    assert go() == 200

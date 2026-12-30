@@ -24,6 +24,8 @@ _busy = threading.BoundedSemaphore(3)       # extraction and scoring are CPU hea
 _chain: dict = {"at": 0.0, "value": None}
 _chain_lock = threading.Lock()
 _sessions = auth.Sessions(secret=os.environ.get("QUARRY_SECRET", ""))
+_used: dict[tuple[int, str], int] = {}      # extractions today, per wallet and in total
+_used_lock = threading.Lock()
 COOKIE, LOCAL = "quarry_session", {"localhost", "127.0.0.1", "testserver"}
 
 
@@ -59,6 +61,21 @@ def signed_in(request: Request) -> str:
     if not who:
         raise HTTPException(401, "Connect your wallet first.")
     return who
+
+
+def spend(who: str) -> None:
+    """On a public site each extraction spends the owner's credit, so QUARRY_DAILY caps them per wallet, and ten times that in all."""
+    cap, day = int(os.environ.get("QUARRY_DAILY") or 0), int(time.time() // 86400)
+    if not cap:
+        return
+    with _used_lock:
+        for k in [k for k in _used if k[0] != day]:
+            del _used[k]
+        for name, most in ((who, cap), ("", cap * 10)):
+            if _used.get((day, name), 0) >= most:
+                raise HTTPException(429, "Today's free extractions are used up. They reset at midnight UTC.")
+        for name in (who, ""):
+            _used[day, name] = _used.get((day, name), 0) + 1
 
 
 @api.post("/api/auth/challenge")
@@ -130,12 +147,17 @@ def miner(name: str):
     return {"name": name, "source": f.read_text(encoding="utf-8")}
 
 
-@api.post("/api/run", dependencies=[Depends(signed_in)])
-def run(body: RunIn):
+@api.post("/api/run")
+def run(body: RunIn, who: str = Depends(signed_in)):
     if not body.query.strip() and not any(u.strip() for u in body.urls):
         raise HTTPException(422, "Enter a topic or at least one link.")
     if not _busy.acquire(blocking=False):
         raise HTTPException(429, "Busy with other requests. Try again in a few seconds.")
+    try:
+        spend(who)
+    except HTTPException:
+        _busy.release()
+        raise
 
     def stream():
         try:

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/logo.png" width="96" alt="Quarry logo">
+
 # Quarry
 
 **Turn any product or article page into clean data, with programs that improve through open competition on Bittensor.**
@@ -143,7 +145,7 @@ Screenshots are from the running app, signed in with a test wallet.
 
 ## Run it
 
-**Online:** [quarry-lime.vercel.app](https://quarry-lime.vercel.app). Connect a wallet, then paste links or grade a miner. The live site has no API keys yet, so topic search and evidence storage need a local copy with your own keys.
+**Online:** [quarry-lime.vercel.app](https://quarry-lime.vercel.app). Connect a wallet, then search a topic, paste links or grade a miner. Each wallet gets 20 extractions a day. Chutes and engy are switched off there until their accounts have credit.
 
 **On your computer:** you need Python 3.10+ and Node 22+. No keys are needed to start.
 
@@ -171,7 +173,7 @@ blockmachine needs no key.
 
 ### Host it
 
-`vercel.json` deploys the app to Vercel with `vercel deploy --prod`. Set `QUARRY_DOMAIN` to the site's name and `QUARRY_SECRET` to a long random string first, or sign-in will not work.
+`vercel.json` deploys the app to Vercel with `vercel deploy --prod`. Set `QUARRY_DOMAIN` to the site's name and `QUARRY_SECRET` to a long random string first, or sign-in will not work. `QUARRY_DAILY` limits extractions per wallet; each server counts on its own, so treat it as a brake, not a guarantee.
 
 ### Commands
 
@@ -213,7 +215,7 @@ Our own miners are reachable only while we run them, and their recorded address 
 ### Tests
 
 ```bash
-pytest                        # 58 tests, offline, about a minute
+pytest                        # 59 tests, offline, about a minute
 bash scripts/check_linux.sh   # real Bittensor signatures and testnet reads
 node scripts/shots.mjs        # wallet flow in Chrome; needs the server on port 8017
 ```
@@ -231,7 +233,7 @@ web/         React app
 examples/    a second subnet built with the same kit
 data/        results of the testnet round and the attack round
 scripts/     testnet setup, checks, diagram
-tests/       58 tests
+tests/       59 tests
 docs/        mechanism, kit guide, pitch, submission text
 ```
 
