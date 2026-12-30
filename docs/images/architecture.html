@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Quarry architecture</title>
+<!-- Source of architecture.png: node scripts/diagram.mjs -->
+<style>
+@font-face{font-family:H;src:url(../../web/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:870px;background:#0d0e10;color:#fdfbf6;font:400 16px/1.35 H,Arial,sans-serif;position:relative}
+.band,.b,.t,svg{position:absolute}.band{left:20px;width:1160px;border-radius:22px;background:#14171d;border:1px solid #2b2f37}
+.band>h2{position:absolute;left:24px;top:16px;font-size:20px;font-weight:560}.band>h2 i{font-style:normal;font-weight:400;color:#a9adb4;margin-left:10px;font-size:16px}
+.b{border-radius:14px;background:#20252e;border:1px solid #4a5160;padding:13px 15px}.b b{display:block;font-size:18px;font-weight:580}.b p{color:#c3c7ce;margin-top:3px}
+.x{background:#1c2b3d;border-color:#5b83b4}.w{background:#fdfbf6;color:#0d0e10;border-color:#fdfbf6}.w p{color:#3c4048}
+.t{color:#fdfbf6;white-space:nowrap}.t.c{transform:translateX(-50%)}.n{color:#f3c27a;font-weight:650;margin-right:5px}
+path{fill:none;stroke:#f3c27a;stroke-width:2;marker-end:url(#a)}
+</style>
+<div class="band" style="top:20px;height:440px"><h2>Subnet <i>NetUID 800 on Bittensor testnet</i></h2></div>
+<div class="band" style="top:480px;height:138px"><h2>Developer kit <i>the engine under the subnet, reusable for any subnet that takes code</i></h2></div>
+<div class="band" style="top:674px;height:176px"><h2>App <i>one extraction, left to right</i></h2></div>
+
+<div class="b x" style="left:790px;top:84px;width:172px;height:72px"><b>drand</b><p>Random beacon</p></div>
+<div class="b x" style="left:982px;top:84px;width:174px;height:72px"><b>Common Crawl</b><p>Real web pages</p></div>
+<div class="b" style="left:44px;top:216px;width:252px;height:142px"><b>Miners</b><p>Each writes one small JavaScript program that turns web pages into data</p></div>
+<div class="b" style="left:440px;top:216px;width:210px;height:142px"><b>Bittensor chain</b><p>Fingerprints with dates, addresses, sealed weights</p></div>
+<div class="b" style="left:790px;top:216px;width:366px;height:142px"><b>Validators</b><p>Hide the answers, change some facts, run every program in the sandbox, score it, drop copies</p></div>
+
+<div class="b" style="left:44px;top:532px;width:176px;height:68px"><b>Sandbox</b><p>WebAssembly</p></div>
+<div class="b" style="left:236px;top:532px;width:206px;height:68px"><b>Arena</b><p>Scores, copies, weights</p></div>
+<div class="b" style="left:458px;top:532px;width:196px;height:68px"><b>Red team</b><p>15 attack programs</p></div>
+<div class="b" style="left:670px;top:532px;width:236px;height:68px"><b>Local chain</b><p>Test rounds without TAO</p></div>
+<div class="b" style="left:922px;top:532px;width:234px;height:68px"><b>quarry new</b><p>Scaffold your own subnet</p></div>
+
+<div class="b" style="left:44px;top:728px;width:138px;height:104px;padding-right:6px"><b>You</b><p>Wallet, then a topic or links</p></div>
+<div class="b x" style="left:206px;top:728px;width:138px;height:104px"><b>Desearch 22</b><p>Finds the pages</p></div>
+<div class="b w" style="left:368px;top:728px;width:138px;height:104px"><b>Extractor</b><p>Reads each page</p></div>
+<div class="b x" style="left:530px;top:728px;width:138px;height:104px"><b>Chutes 64</b><p>Fills the gaps</p></div>
+<div class="b x" style="left:692px;top:728px;width:138px;height:104px"><b>engy 53</b><p>Checks every cell</p></div>
+<div class="b x" style="left:854px;top:728px;width:148px;height:104px"><b style="font-size:16px;line-height:24px;white-space:nowrap">blockmachine 19</b><p>Timestamps the receipt</p></div>
+<div class="b x" style="left:1026px;top:728px;width:130px;height:104px"><b>Hippius 75</b><p>Stores the evidence</p></div>
+
+<svg width="1200" height="870"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#f3c27a;stroke:none;marker-end:none"/></marker></defs>
+<path d="M296 287H438"/><path d="M876 156V214"/><path d="M1069 156V214"/><path d="M790 322H652"/><path d="M650 262H788"/>
+<path d="M170 358V414H973V360"/><path d="M410 600V726"/>
+<path d="M182 780H204"/><path d="M344 780H366"/><path d="M506 780H528"/><path d="M668 780H690"/><path d="M830 780H852"/><path d="M1002 780H1024"/></svg>
+<div class="t c" style="left:367px;top:260px"><span class="n">1</span>Fingerprint</div>
+<div class="t" style="left:888px;top:174px"><span class="n">2</span>Picks the pages</div>
+<div class="t c" style="left:720px;top:235px">Fingerprints</div>
+<div class="t c" style="left:720px;top:295px"><span class="n">5</span>Weights</div>
+<div class="t c" style="left:571px;top:421px"><span class="n">3</span>Code, released only after the deadline</div>
+<div class="t" style="left:1000px;top:374px"><span class="n">4</span>Run and score</div>
+<div class="t" style="left:426px;top:634px">Best extractor from the last published round</div>
