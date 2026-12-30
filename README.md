@@ -8,7 +8,7 @@
 ![Bittensor testnet: NetUID 800](https://img.shields.io/badge/Bittensor_testnet-NetUID_800-f3c27a)
 ![License: MIT](https://img.shields.io/badge/license-MIT-a9e5c8)
 
-[Run it](#run-it) · [Architecture](#architecture) · [Testnet proof](#testnet-proof) · [Integrations](#integrations) · [Mechanism](docs/mechanism.md) · [Developer kit](docs/kit.md) · [Pitch](docs/pitch.md)
+**[Watch the 2-minute demo](https://youtu.be/H9arIwDALsA)** · [Run it](#run-it) · [Architecture](#architecture) · [Testnet proof](#testnet-proof) · [Integrations](#integrations) · [Mechanism](docs/mechanism.md) · [Developer kit](docs/kit.md) · [Pitch](docs/pitch.md)
 
 ![Quarry home page](docs/images/home.jpg)
 
@@ -235,6 +235,7 @@ docs/        mechanism, kit guide, pitch, submission text
 | Overview and track | Top of this page; Build a Subnet |
 | Open-source repository with setup steps | [Run it](#run-it), MIT licence |
 | Working prototype | [The app](#the-app) and [Testnet proof](#testnet-proof) |
+| Demo video | [youtu.be/H9arIwDALsA](https://youtu.be/H9arIwDALsA) |
 | Testnet deployment | NetUID **800** |
 | Pitch and go-to-market | [docs/pitch.md](docs/pitch.md) |
 | Pre-existing work | None. All code was written during the hackathon |

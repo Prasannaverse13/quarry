@@ -12,7 +12,7 @@ Copy and paste for the HackQuest form.
 
 **Repository:** https://github.com/Prasannaverse13/quarry
 
-**Demo video:** (add the link)
+**Demo video:** https://youtu.be/H9arIwDALsA
 
 **Description**
 
