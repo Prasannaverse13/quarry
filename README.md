@@ -44,7 +44,7 @@ sequenceDiagram
     M->>C: Commit sha256(hotkey + code)
     Note over M: Code stays private until the deadline
     Note over C: Deadline passes, round starts
-    V->>D: Fetch the first beacon after the deadline
+    V->>D: Fetch a beacon published after the deadline
     D-->>V: Random seed
     V->>M: Signed request for the code
     M-->>V: Source code
